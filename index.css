@@ -1,0 +1,283 @@
+:root {
+  --paper: #faf7f0;
+  --card: #ffffff;
+  --ink: #1f2a24;
+  --ink-soft: #5c685f;
+  --line: #dbd5c7;
+  --accent: #0b6e4f;
+  --accent-soft: #e4f2ec;
+  --danger: #b4432b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 1px 1px, #00000008 1px, transparent 0) 0 0/22px
+      22px,
+    var(--paper);
+  color: var(--ink);
+  font-family: "Inter", sans-serif;
+  padding: 48px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.masthead {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.masthead .eyebrow {
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 8px;
+}
+
+#title {
+  font-family: "Space Mono", monospace;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.layout {
+  width: 100%;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Form card: receipt-styled ticket ---- */
+.ticket {
+  background: var(--card);
+  border-radius: 2px;
+  box-shadow:
+    0 1px 2px rgba(31, 42, 36, 0.06),
+    0 12px 32px -18px rgba(31, 42, 36, 0.35);
+  position: relative;
+  padding: 28px 26px 24px;
+}
+
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: radial-gradient(
+      circle at 10px 5px,
+      var(--paper) 5px,
+      transparent 6px
+    )
+    repeat-x;
+  background-size: 20px 10px;
+}
+.ticket::before {
+  top: -5px;
+}
+.ticket::after {
+  bottom: -5px;
+  transform: scaleY(-1);
+}
+
+.ticket-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.ticket-head span {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.input-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.input-group input[type="text"] {
+  border: none;
+  border-bottom: 1.5px solid var(--line);
+  background: transparent;
+  padding: 8px 2px;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.input-group input[type="text"]:focus {
+  border-bottom-color: var(--accent);
+}
+
+.input-group input[type="text"]::placeholder {
+  color: #b7af9c;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+button {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 18px;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.15s ease;
+}
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#btnSubmit {
+  background: var(--ink);
+  color: var(--paper);
+  flex: 1;
+}
+#btnSubmit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -6px rgba(31, 42, 36, 0.5);
+}
+
+#btnReset {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1.5px solid var(--line);
+}
+#btnReset:hover {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+
+/* ---- List ---- */
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.list-head h3 {
+  font-family: "Space Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0;
+  font-weight: 700;
+}
+
+#cashier {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#cashier li {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 1px 2px rgba(31, 42, 36, 0.05);
+  border-left: 3px solid var(--accent);
+}
+
+#cashier li .row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+#cashier .btnEdit,
+#cashier .btnDel {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  padding: 0;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#cashier .btnEdit {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+#cashier .btnEdit:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+#cashier .btnDel {
+  background: #f6e7e2;
+  color: var(--danger);
+}
+#cashier .btnDel:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.empty-note {
+  font-family: "Space Mono", monospace;
+  font-size: 13px;
+  color: var(--ink-soft);
+  padding: 20px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}

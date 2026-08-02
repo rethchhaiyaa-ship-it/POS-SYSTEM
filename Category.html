@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Category Management</title>
+    <link rel="stylesheet" href="./Category.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Category Management</h1>
+
+    <input type="hidden" id="categoryId">
+
+    <div class="form">
+
+        <label>Category Name</label>
+
+        <input
+            type="text"
+            id="categoryName"
+            placeholder="Enter Category Name"
+        >
+
+        <div class="button-group">
+            <button id="saveBtn">Save</button>
+            <button id="clearBtn">Clear</button>
+        </div>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Category</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="tableBody">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="category.js"></script>
+
+</body>
+</html>
