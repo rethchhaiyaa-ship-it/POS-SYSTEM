@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 /*
     Method post, get, put, delete
 */
@@ -41,6 +40,4 @@ public class ProductController {
     public String delete(String name){
         return "Delete Success";
     }
-
-
 }

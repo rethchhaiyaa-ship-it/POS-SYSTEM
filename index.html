@@ -1,62 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cashier</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./index.css">
-</head>
-<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead">
+        <div class="title-wrap">
+          <span class="eyebrow">Register Staff Ledger</span>
+          <h2 id="title">Add Cashier</h2>
+        </div>
+        <div class="action-pill">
+          <span class="dot"></span>
+          Live roster
+        </div>
+      </header>
 
-    <div class="masthead">
-        <span class="eyebrow">Register Staff Ledger</span>
-        <h2 id="title">Add Cashier</h2>
-    </div>
+      <section class="stats-bar" aria-label="Cashier summary">
+        <div class="stat-card">
+          <span class="stat-label">Total staff</span>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">On duty</span>
+          <strong>12</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pending</span>
+          <strong>02</strong>
+        </div>
+      </section>
 
-    <div class="layout">
+      <main class="layout">
         <form id="cashierinfo" class="ticket">
-            <div class="ticket-head">
-                <span>ENTRY FORM</span>
-                <span id="ticketMeta">NO. ‑‑‑</span>
-            </div>
+          <div class="ticket-head">
+            <span>Entry Form</span>
+            <span id="ticketMeta">No. ---</span>
+          </div>
 
-            <div class="input-group">
-                <label>Id</label>
-                <input type="hidden" id="cashierId">
-            </div>
-            <div class="input-group">
-                <label>Full Name</label>
-                <input type="text" id="fullname" placeholder="Enter full name">
-            </div>
+          <div class="input-group">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" placeholder="Enter full name" />
+          </div>
 
-            <div class="input-group">
-                <label>Phone Number</label>
-                <input type="text" id="phone" placeholder="Enter phone number">
-            </div>
+          <div class="input-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" placeholder="Enter phone number" />
+          </div>
 
-            <div class="input-group">
-                <label>Username</label>
-                <input type="text" id="username" placeholder="Enter username">
-            </div>
+          <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username" />
+          </div>
 
-            <div class="btn-row">
-                <button type="submit" id="btnSubmit">Add Cashier</button>
-                <button type="reset" id="btnReset">Reset</button>
-            </div>
+          <input type="hidden" id="cashierId" />
 
-            <!-- <p id="formMessage"></p> -->
+          <div class="btn-row">
+            <button type="submit" id="btnSubmit">Add Cashier</button>
+            <button type="reset" id="btnReset">Reset</button>
+          </div>
         </form>
 
-        <div>
-            <div class="list-head">
-                <h3>Cashiers on File</h3>
-            </div>
-            <ul id="cashier"></ul>
-        </div>
+        <aside class="list-panel">
+          <div class="list-head">
+            <h3>Cashiers on File</h3>
+            <span class="mini-badge">Updated</span>
+          </div>
+          <ul id="cashier" aria-live="polite"></ul>
+        </aside>
+      </main>
     </div>
-
-</body>
-<script src="./index.js"></script>
+  </body>
+  <script src="./index.js"></script>
 </html>
